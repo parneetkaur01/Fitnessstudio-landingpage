@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Velocity Fitness Studio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1320;
+      --accent:#ff6b6b;
+      --accent-2:#6be3ff;
+      --muted:#9aa6b2;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --max-w:1200px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,var(--bg) 0%, #08101a 100%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:32px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .site{
+      width:100%;
+      max-width:var(--max-w);
+    }
+
+    /* NAV */
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      margin-bottom:28px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo{
+      width:56px;
+      height:56px;
+      border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:grid;
+      place-items:center;
+      font-weight:800;
+      font-family:Playfair Display, serif;
+      color:#051017;
+      box-shadow:0 6px 18px rgba(3,6,10,0.6);
+    }
+    .brand span{font-weight:700}
+    nav ul{
+      display:flex;
+      gap:18px;
+      list-style:none;
+      margin:0;
+      padding:0;
+      align-items:center;
+    }
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+      padding:8px 12px;
+      border-radius:10px;
+    }
+    nav a:hover{ color:#fff; background:var(--glass) }
+
+    .cta{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:#051017;
+      font-weight:800;
+      border-radius:999px;
+      padding:10px 16px;
+      text-decoration:none;
+      box-shadow:0 8px 30px rgba(107,227,255,0.08);
+      transition:transform .25s ease;
+    }
+    .cta:hover{ transform:translateY(-3px) }
+
+    /* mobile nav */
+    .mobile-toggle{ display:none }
+    @media (max-width:900px){
+      nav ul{ display:none }
+      .mobile-toggle{ display:inline-flex; background:transparent; border:0; color:var(--muted); font-size:20px; cursor:pointer; }
+    }
+
+    /* HERO */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:center;
+      margin-bottom:36px;
+    }
+    .hero-left{ padding:28px; background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); border-radius:var(--radius); box-shadow:0 10px 30px rgba(2,6,12,0.6); }
+    .eyebrow{ font-weight:700; color:var(--accent-2); margin-bottom:10px; letter-spacing:0.06em; font-size:13px; display:inline-block; }
+    h1{ font-family:Playfair Display, serif; font-size:40px; margin:0 0 12px; line-height:1.05; color: #fff; }
+    p.lead{ color:var(--muted); margin:0 0 18px; max-width:60ch; }
+    .hero-cta{ display:flex; gap:12px; margin-top:8px; align-items:center; }
+
+    .hero-cta .btn{
+      padding:12px 16px; border-radius:12px; font-weight:700; border:0; cursor:pointer;
+    }
+    .btn-primary{ background:linear-gradient(90deg,var(--accent),#ff9a72); color:#051017; }
+    .btn-ghost{ background:transparent; color:var(--muted); border:1px solid rgba(255,255,255,0.04) }
+
+    /* hero right card */
+    .hero-right{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:18px;
+      border-radius:14px;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+      overflow:hidden;
+    }
+    .studio-stats{ display:flex; gap:12px; align-items:center; justify-content:space-between; }
+    .stat{ flex:1; background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent); padding:12px; border-radius:10px; text-align:center; }
+    .stat .num{ font-size:20px; font-weight:800; color:#fff; }
+    .stat .label{ font-size:12px; color:var(--muted) }
+
+    /* Services */
+    .services{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-bottom:32px; }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      padding:18px;
+      border-radius:12px;
+      transition:transform .35s cubic-bezier(.2,.9,.3,1), box-shadow .35s;
+      box-shadow: 0 6px 20px rgba(2,6,12,0.6);
+      overflow:hidden;
+    }
+    .card:hover{ transform:translateY(-10px) rotate(-0.2deg); box-shadow:0 18px 50px rgba(3,8,18,0.7) }
+    .card h3{ margin:0 0 8px }
+    .card p{ color:var(--muted); margin:0 }
+
+    /* timetable */
+    .schedule{
+      display:flex;
+      gap:18px;
+      align-items:flex-start;
+      margin-bottom:32px;
+    }
+    .schedule .left{ flex:1; }
+    .schedule .right{ width:320px; background:var(--card); padding:18px; border-radius:12px }
+    .class-item{ display:flex; gap:12px; align-items:center; padding:10px; border-radius:10px; margin-bottom:8px; background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent); }
+    .time{ font-weight:800; width:64px; color:var(--accent-2) }
+
+    /* testimonials */
+    .testimonials{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-bottom:32px; }
+    .testimonial{ padding:16px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent) }
+    .testimonial p{ color:var(--muted); margin:0 0 12px }
+
+    /* footer */
+    footer{ display:flex; justify-content:space-between; gap:18px; align-items:center; padding:18px 12px; border-radius:12px; background:transparent; color:var(--muted); font-size:14px; margin-top:28px; }
+
+    /* utility */
+    .small{ font-size:13px; color:var(--muted) }
+    .muted{ color:var(--muted) }
+
+    /* Animations: subtle floating background shape */
+    .bg-shape{
+      position:fixed;
+      right:-120px;
+      top:50%;
+      width:420px;
+      height:420px;
+      transform:translateY(-50%);
+      background: radial-gradient(circle at 30% 30%, rgba(107,227,255,0.08), transparent 30%),
+                  radial-gradient(circle at 75% 70%, rgba(255,107,107,0.06), transparent 30%);
+      filter: blur(40px);
+      pointer-events:none;
+      z-index:0;
+      transition:transform 0.4s linear;
+      border-radius:50%;
+      animation: float 8s ease-in-out infinite;
+    }
+    @keyframes float{
+      0%{ transform:translateY(-50%) translateX(0) }
+      50%{ transform:translateY(-48%) translateX(-12px) }
+      100%{ transform:translateY(-50%) translateX(0) }
+    }
+
+    /* Scroll reveal initial state */
+    .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.9,.3,1); }
+    .reveal.visible{ opacity:1; transform:translateY(0) }
+
+    /* counters */
+    .counters{ display:flex; gap:12px; align-items:center; }
+    .counter{ text-align:center; padding:8px 12px; }
+    .counter .big{ font-size:22px; font-weight:800; color:#fff }
+
+    /* small screens */
+    @media (max-width:1100px){
+      .hero{ grid-template-columns:1fr; }
+      .services{ grid-template-columns:repeat(2,1fr) }
+      .testimonials{ grid-template-columns:repeat(2,1fr) }
+    }
+    @media (max-width:700px){
+      body{ padding:18px }
+      .services{ grid-template-columns:1fr }
+      .testimonials{ grid-template-columns:1fr }
+      .schedule{ flex-direction:column }
+      .hero-right{ order:2 }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="bg-shape" aria-hidden="true"></div>
+
+  <div class="site" role="main">
+    <header class="nav" >
+      <a class="brand" href="#">
+        <div class="logo" aria-hidden="true">V</div>
+        <div>
+          <div style="font-weight:800">Velocity</div>
+          <div class="small muted">Fitness Studio</div>
+        </div>
+      </a>
+
+      <nav aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="#leistungen">Leistungen</a></li>
+          <li><a href="#kurse">Kurse</a></li>
+          <li><a href="#team">Trainer</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a class="cta" href="#mitglied-werden">Jetzt Mitglied werden</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Navigation öffnen">☰</button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left reveal" data-reveal>
+        <div class="eyebrow">NEU: Kostenloses Probetraining</div>
+        <h1>Train smarter — reach your best self</h1>
+        <p class="lead">Modernes Fitnessstudio mit Personal Training, Gruppen-Kursen und 24/7 Zugang. Individuelle Trainingspläne, Ernährungscoaching und hochwertige Geräte — alles unter einem Dach.</p>
+
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="scrollToSection('mitglied-werden')">Kostenloses Probetraining</button>
+          <button class="btn btn-ghost" onclick="scrollToSection('kurse')">Kursplan ansehen</button>
+        </div>
+
+        <div style="margin-top:18px" class="counters">
+          <div class="counter">
+            <div class="big" data-count="1200">0</div>
+            <div class="small muted">Mitglieder</div>
+          </div>
+          <div class="counter">
+            <div class="big" data-count="45">0</div>
+            <div class="small muted">Kurse / Woche</div>
+          </div>
+          <div class="counter">
+            <div class="big" data-count="22">0</div>
+            <div class="small muted">Trainer</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-right reveal" data-reveal>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div>
+            <div class="small muted">Öffnungszeiten</div>
+            <div style="font-weight:800">Mo–So · 06:00–23:00</div>
+          </div>
+          <div style="text-align:right">
+            <div class="small muted">Mitgliedschaft ab</div>
+            <div style="font-weight:900; font-size:18px; color:var(--accent)">€29 / Monat</div>
+          </div>
+        </div>
+
+        <div class="studio-stats" aria-hidden="true">
+          <div class="stat">
+            <div class="num">320m²</div>
+            <div class="label">Trainingsfläche</div>
+          </div>
+          <div class="stat">
+            <div class="num">60+</div>
+            <div class="label">Geräte</div>
+          </div>
+          <div class="stat">
+            <div class="num">24/7</div>
+            <div class="label">Zugang</div>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div style="display:flex; gap:10px; align-items:center;">
+          <input type="email" id="newsletter" placeholder="E-Mail für Angebote" style="flex:1; padding:10px; border-radius:10px; border:0; outline:none; background:rgba(255,255,255,0.02); color:#fff">
+          <button class="cta" onclick="subscribe()">Anmelden</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="leistungen" class="reveal" data-reveal>
+      <h2 style="font-family:Playfair Display, serif; margin:0 0 12px;">Unsere Services</h2>
+      <p class="small muted" style="margin:0 0 18px">Alles was du brauchst — von Functional Training bis Yoga.</p>
+
+      <div class="services">
+        <article class="card">
+          <h3>Personal Training</h3>
+          <p>Individuelle Betreuung von zertifizierten Trainern — maßgeschneiderte Pläne und Fortschrittskontrolle.</p>
+        </article>
+
+        <article class="card">
+          <h3>Gruppen-Kurse</h3>
+          <p>HIIT, Yoga, Spinning, BodyPump und mehr — dynamische Kurse für jedes Level.</p>
+        </article>
+
+        <article class="card">
+          <h3>Ernährungscoaching</h3>
+          <p>Wissenschaftlich fundierte Ernährungspläne, die zu deinem Ziel passen — Abnehmen, Masseaufbau, Performance.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section id="kurse" class="schedule reveal" data-reveal>
+      <div class="left">
+        <h3 style="margin-top:0">Kursplan — diese Woche</h3>
+
+        <div class="class-item">
+          <div class="time">08:00</div>
+          <div>
+            <div style="font-weight:800">Morning HIIT</div>
+            <div class="small muted">30 Min — Intensiv</div>
+          </div>
+        </div>
+
+        <div class="class-item">
+          <div class="time">10:00</div>
+          <div>
+            <div style="font-weight:800">Yoga Flow</div>
+            <div class="small muted">60 Min — Mobilität & Balance</div>
+          </div>
+        </div>
+
+        <div class="class-item">
+          <div class="time">18:30</div>
+          <div>
+            <div style="font-weight:800">Strength & Core</div>
+            <div class="small muted">45 Min — Fokus Kraft</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="right">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div style="font-weight:800">Jetzt buchen</div>
+          <div class="small muted">Sichere dir deinen Platz</div>
+        </div>
+
+        <div style="border-radius:10px; overflow:hidden;">
+          <div style="padding:12px; display:flex; gap:8px; align-items:center;">
+            <div style="width:48px; height:48px; border-radius:10px; background:linear-gradient(90deg,var(--accent-2),var(--accent)); display:grid; place-items:center; font-weight:800">PT</div>
+            <div>
+              <div style="font-weight:800">Personal Coaching</div>
+              <div class="small muted">1:1 Training · jetzt anfragen</div>
+            </div>
+          </div>
+
+          <div style="padding:12px; display:flex; gap:8px; align-items:center;">
+            <div style="width:48px; height:48px; border-radius:10px; background:linear-gradient(90deg,var(--accent),#ff9a72); display:grid; place-items:center; font-weight:800">24</div>
+            <div>
+              <div style="font-weight:800">24/7 Zugang</div>
+              <div class="small muted">Flexibel trainieren</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px; display:flex; gap:8px;">
+          <button class="btn btn-primary" style="flex:1" onclick="scrollToSection('mitglied-werden')">Mitglied werden</button>
+          <button class="btn btn-ghost" style="flex:1" onclick="scrollToSection('kontakt')">Kontakt</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="reveal" data-reveal>
+      <h3 style="margin:0 0 8px">Erfahrungen unserer Mitglieder</h3>
+      <div class="testimonials">
+        <div class="testimonial">
+          <p>„Top Trainer, großartige Atmosphäre — ich habe in 3 Monaten echte Fortschritte gemacht.“</p>
+          <div style="font-weight:700">Anna K., Mitglied</div>
+        </div>
+
+        <div class="testimonial">
+          <p>„24/7 Zugang ist perfekt für meinen Schichtdienst. Geräte sind neu und gepflegt.“</p>
+          <div style="font-weight:700">Marc L., Mitglied</div>
+        </div>
+
+        <div class="testimonial">
+          <p>„Die Kurse sind abwechslungsreich und motivierend. Sehr empfehlenswert.“</p>
+          <div style="font-weight:700">Sina R., Mitglied</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / FOOTER -->
+    <footer id="kontakt" class="reveal" data-reveal>
+      <div>
+        <div style="font-weight:800">Velocity Fitness</div>
+        <div class="small muted">Musterstraße 10 · 10115 Berlin</div>
+        <div class="small muted">kontakt@velocity.example · +49 30 1234567</div>
+      </div>
+
+      <div style="text-align:right">
+        <div class="small muted">© <span id="year"></span> Velocity Fitness</div>
+        <div class="small muted">Datenschutz · AGB</div>
+      </div>
+    </footer>
+
+    <!-- Hidden anchor target -->
+    <div id="mitglied-werden" style="height:1px; margin-top:-80px;"></div>
+  </div>
+
+  <script>
+    // Fill current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile nav simple toggle (progressive enhancement)
+    const mobileToggle = document.getElementById('mobileToggle');
+    mobileToggle.addEventListener('click', () => {
+      // Simple overlay menu
+      const existing = document.getElementById('mobileMenu');
+      if(existing){ existing.remove(); return; }
+      const menu = document.createElement('div');
+      menu.id = 'mobileMenu';
+      menu.style.position='fixed';
+      menu.style.inset='0';
+      menu.style.background='linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.85))';
+      menu.style.display='flex';
+      menu.style.alignItems='center';
+      menu.style.justifyContent='center';
+      menu.style.zIndex=9999;
+      menu.innerHTML = `
+        <div style="background:var(--card); padding:26px; border-radius:16px; width:90%; max-width:420px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <div style="font-weight:800; font-size:18px">Velocity</div>
+            <button aria-label="Schließen" style="background:transparent;border:0;color:var(--muted);font-size:22px">✕</button>
+          </div>
+          <nav>
+            <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:12px;">
+              <li><a href="#leistungen" style="color:#fff; text-decoration:none; font-weight:700">Leistungen</a></li>
+              <li><a href="#kurse" style="color:#fff; text-decoration:none; font-weight:700">Kurse</a></li>
+              <li><a href="#team" style="color:#fff; text-decoration:none; font-weight:700">Trainer</a></li>
+              <li><a href="#kontakt" style="color:#fff; text-decoration:none; font-weight:700">Kontakt</a></li>
+            </ul>
+          </nav>
+        </div>
+      `;
+      menu.querySelector('button').addEventListener('click', ()=>menu.remove());
+      menu.addEventListener('click', (e)=>{ if(e.target === menu) menu.remove(); });
+      document.body.appendChild(menu);
+    });
+
+    // smooth scroll helper
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(!el) return window.scrollTo({top:0, behavior:'smooth'});
+      const top = el.getBoundingClientRect().top + window.scrollY - 70;
+      window.scrollTo({top, behavior:'smooth'});
+    }
+
+    // Counters animation when visible
+    const counters = document.querySelectorAll('[data-count]');
+    const counterObserver = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const el = entry.target;
+          const target = +el.getAttribute('data-count');
+          const duration = 1400;
+          let start = null;
+          function step(ts){
+            if(!start) start = ts;
+            const progress = Math.min((ts-start)/duration,1);
+            el.textContent = Math.floor(progress*target);
+            if(progress<1) window.requestAnimationFrame(step);
+            else el.textContent = target;
+          }
+          window.requestAnimationFrame(step);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, {threshold:0.6});
+    counters.forEach(c=>counterObserver.observe(c));
+
+    // Scroll reveal for elements with .reveal
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    const revealObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          entry.target.classList.remove('reveal');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12});
+    revealEls.forEach(el=>revealObserver.observe(el));
+
+    // Simple subscribe placeholder
+    function subscribe(){
+      const input = document.getElementById('newsletter');
+      const val = input.value.trim();
+      if(!val || !val.includes('@')) {
+        input.style.border = '1px solid #ff6b6b';
+        input.focus();
+        return alert('Bitte gib eine gültige E-Mail-Adresse ein.');
+      }
+      input.style.border = '1px solid rgba(255,255,255,0.04)';
+      alert('Danke! Wir haben dich für Angebote angemeldet.');
+      input.value = '';
+    }
+
+    // Accessibility: keyboard shortcut "M" opens mobile menu for demo
+    window.addEventListener('keydown', (e)=>{
+      if(e.key.toLowerCase()==='m') mobileToggle.click();
+    });
+
+    // Small: reveal elements initially hidden (for users without JS)
+    document.documentElement.classList.remove('no-js');
+  </script>
+</body>
+</html>
